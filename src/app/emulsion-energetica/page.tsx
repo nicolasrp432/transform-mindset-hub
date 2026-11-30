@@ -12,7 +12,9 @@ import {
 } from "lucide-react";
 import CheckoutButton from "@/components/CheckoutButton";
 import {
+  BeforeAfterBridge,
   CountdownToMonthEnd,
+  EditorialStoryBand,
   FaqAccordion,
   FeatureGrid,
   FinalCtaCard,
@@ -21,6 +23,7 @@ import {
   LandingSection,
   OfferBanner,
   PainPointGrid,
+  PaymentMethodsStrip,
   PriceAnchor,
   SectionHeading,
   StickyMobileCta,
@@ -34,8 +37,8 @@ import { PRODUCTS } from "@/lib/products";
 const PRODUCT = PRODUCTS.EMULSION_ENERGETICA;
 
 const HERO_TRUST: readonly TrustItem[] = [
-  { icon: BadgeCheck, label: "Acceso inmediato" },
-  { icon: InfinityIcon, label: "Acceso de por vida" },
+  { icon: BadgeCheck, label: "8 clases + 6 materiales" },
+  { icon: InfinityIcon, label: "Acceso de por vida en Mitra" },
   { icon: HeartHandshake, label: "7 días de garantía" },
 ];
 
@@ -48,37 +51,49 @@ const POSITIONING = [
 export const metadata: Metadata = {
   title: "Emulsión Energética | Formación de regulación emocional",
   description:
-    "Ocho leyes universales convertidas en un método de regulación emocional y responsabilidad consciente. Formación terapéutica, estructurada y sin promesas milagro.",
+    "Ocho leyes universales convertidas en un método de regulación emocional y responsabilidad consciente. Formación terapéutica en Mitra con 6 materiales tácticos.",
   openGraph: {
     title: "Emulsión Energética | Formación de regulación emocional",
     description:
       "Deja de luchar contra tus emociones y aprende la arquitectura mental para crear una vida alineada.",
     type: "website",
+    images: ["/images/editorial/emulsion-luz.webp"],
   },
 };
 
 const secondaryLink =
-  "inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-full font-medium tracking-wide text-text hover:bg-surface transition-colors duration-300";
+  "inline-flex items-center justify-center gap-2 px-7 py-4 border border-border rounded-full font-medium text-[15px] tracking-wide text-text hover:bg-surface transition-colors duration-300";
 
 export default function EmulsionEnergeticaPage() {
   return (
     <main data-accent="stone" className="has-sticky-cta">
       <OfferBanner>
-        <CountdownToMonthEnd label="Precio de lanzamiento · termina en" />
+        <CountdownToMonthEnd label="Precio especial de lanzamiento · termina en" />
       </OfferBanner>
 
       <LandingSection
         className="relative overflow-hidden"
         containerClassName="relative z-10"
       >
-        <LandingHero category="program"
-          badge="MITRA / EMULSIÓN ENERGÉTICA"
-          title={<>Entender lo que sientes.<br /><em>Explorar cómo respondes.</em></>}
-          lead="Ocho lecciones y materiales de reflexión para explorar el enfoque de Ainara sobre las emociones, las creencias y las leyes universales. Disponible en MITRA."
+        <LandingHero
+          category="program"
+          badge="MITRA · EMULSIÓN ENERGÉTICA"
+          title={
+            <>
+              Entender lo que sientes.
+              <br />
+              <em>Dominar cómo respondes.</em>
+            </>
+          }
+          lead="Ocho lecciones y seis materiales tácticos para traducir las leyes universales a neurociencia, regulación emocional y decisiones conscientes. Acceso de por vida en Mitra."
           trust={HERO_TRUST}
           actions={
             <>
-              <CheckoutButton productKey={PRODUCT.key}>
+              <CheckoutButton
+                variant="gold"
+                productKey={PRODUCT.key}
+                trackingLocation="emulsion_hero"
+              >
                 Acceder a la formación — {PRODUCT.displayPrice}
               </CheckoutButton>
               <a href="#lecciones" className={secondaryLink}>
@@ -87,22 +102,94 @@ export default function EmulsionEnergeticaPage() {
             </>
           }
           visual={
-            <ProgramShowcase title="Emulsión Energética" detail="8 lecciones para explorar una nueva mirada sobre ti." />
+            <ProgramShowcase
+              imageSrc="/images/editorial/emulsion-luz.webp"
+              imageAlt="Luz dorada de atardecer filtrándose entre hojas de olivo sobre un muro de caliza y un jarrón de cristal ámbar"
+              badge="MITRA · FORMACIÓN COMPLETA"
+              eyebrow="8 CLASES + 6 RECURSOS TÁCTICOS"
+              title="Emulsión Energética"
+              detail="Ocho leyes universales traducidas a regulación emocional práctica."
+            />
+          }
+        >
+          <PaymentMethodsStrip tone="light" className="pt-2" />
+        </LandingHero>
+      </LandingSection>
+
+      <nav
+        className="sales-section-nav container-editorial"
+        aria-label="Secciones de este recurso"
+      >
+        <a href="#metodo">El método</a>
+        <a href="#lecciones">8 lecciones</a>
+        <a href="#materiales">6 materiales</a>
+        <a href="#cta">Precio y acceso</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+
+      <ProductJourney kind="program" />
+
+      {/* Bloque editorial exclusivo Obsidian + Ámbar Solar */}
+      <LandingSection id="metodo" tone="surface">
+        <EditorialStoryBand
+          theme="obsidian"
+          imagePosition="right"
+          imageSrc="/images/editorial/emulsion-luz.webp"
+          imageAlt="Sombras botánicas doradas y cristal ámbar representando claridad y regulación emocional"
+          eyebrow="ARQUITECTURA EMOCIONAL · SIN POSITIVISMO TÓXICO"
+          title={
+            <>
+              Un protocolo real para{" "}
+              <em className="italic text-[#E2B565]">
+                los días en los que llega el bajón
+              </em>
+            </>
+          }
+          description="Cuando estás bien, cualquier frase inspiradora parece fácil. Lo difícil es sostenerte cuando el péndulo emocional baja. Emulsión Energética te entrega un sistema concreto: cómo leer lo que sientes, en qué grado estás y qué acción física o mental toca aplicar hoy."
+          quote="Tus emociones dejan de mandar sobre tu vida en el instante en que entiendes las leyes que las mueven."
+          bullets={[
+            "Ocho clases claras en Mitra para avanzar a tu ritmo y repasar siempre.",
+            "Termómetro Emocional y Protocolo de Anclaje listos para usar en 5 minutos.",
+            "Cero promesas milagro: psicología aplicada, neurociencia y responsabilidad consciente.",
+          ]}
+          action={
+            <CheckoutButton
+              variant="gold"
+              productKey={PRODUCT.key}
+              trackingLocation="emulsion_story"
+            >
+              Quiero acceder a Emulsión Energética — {PRODUCT.displayPrice}
+            </CheckoutButton>
           }
         />
       </LandingSection>
-      <nav className="sales-section-nav container-editorial" aria-label="Secciones de este recurso"><a href="#lecciones">Qué incluye</a><a href="#cta">Formatos y precio</a><a href="#preguntas">Preguntas frecuentes</a></nav>
-      <ProductJourney kind="program" />
 
-      <LandingSection tone="surface">
+      <LandingSection>
         <SectionHeading
           eyebrow="Identificación"
           title="¿Te reconoces en alguna de estas situaciones?"
         />
         <PainPointGrid items={PAIN_POINTS} />
+        <div className="mt-10">
+          <BeforeAfterBridge
+            accent="gold"
+            beforeTitle="Ir a remolque de cada emoción"
+            beforeItems={[
+              "Un mal día te descoloca la semana entera y tomas decisiones desde el bloqueo.",
+              "Has leído y probado mil cosas, pero sigues repitiendo el mismo bucle con distinta cara.",
+              "Te sientes culpable cuando tienes un bajón porque crees que «retrocedes».",
+            ]}
+            afterTitle="Sostener tu centro con estructura"
+            afterItems={[
+              "Aplicar el Protocolo de Anclaje y el Termómetro Emocional en cuanto notas la activación.",
+              "Distinguir con precisión qué nace de tu esencia y qué viene del miedo aprendido.",
+              "Usar el espacio entre estímulo y respuesta para decidir en calma y coherencia.",
+            ]}
+          />
+        </div>
       </LandingSection>
 
-      <LandingSection>
+      <LandingSection tone="surface">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-start">
           <div>
             <SectionHeading
@@ -124,7 +211,7 @@ export default function EmulsionEnergeticaPage() {
             </ul>
           </div>
 
-          <div className="rounded-[2rem] bg-surface p-8 border border-border shadow-sm space-y-4">
+          <div className="rounded-[2rem] bg-white p-8 border border-border shadow-sm space-y-4">
             <p className="text-xs uppercase tracking-[0.25em] text-mark-on-soft font-semibold">
               Quién soy
             </p>
@@ -141,25 +228,25 @@ export default function EmulsionEnergeticaPage() {
         </div>
       </LandingSection>
 
-      <LandingSection id="lecciones" tone="surface">
+      <LandingSection id="lecciones">
         <SectionHeading
           eyebrow="Programa"
-          title="Estructura de lecciones"
+          title="Estructura de las 8 lecciones"
           description="Ocho leyes universales convertidas en un sistema de regulación emocional y responsabilidad consciente."
         />
         <LessonsAccordion />
       </LandingSection>
 
-      <LandingSection>
+      <LandingSection id="materiales" tone="surface">
         <SectionHeading
-          eyebrow="Materiales"
-          title="Ecosistema de recursos tácticos"
-          description="Seis materiales descargables diseñados para sostener tu avance de forma concreta, no para acumular PDF."
+          eyebrow="Materiales tácticos"
+          title="Ecosistema de 6 recursos descargables"
+          description="Herramientas concretas diseñadas para sostener tu avance en los días reales, no para acumular PDF."
         />
         <FeatureGrid items={RESOURCES} columns={3} />
       </LandingSection>
 
-      <LandingSection tone="surface">
+      <LandingSection>
         <TestimonialSplit
           eyebrow="Prueba social"
           title="Lo que cuentan quienes ya la han hecho"
@@ -168,11 +255,11 @@ export default function EmulsionEnergeticaPage() {
         />
       </LandingSection>
 
-      <LandingSection id="cta">
+      <LandingSection id="cta" tone="surface">
         <SectionHeading
           eyebrow="Tu acceso"
           title="Accede hoy a Emulsión Energética"
-          description="Acceso inmediato y de por vida a la formación, a los seis materiales descargables y a las actualizaciones futuras."
+          description="Acceso inmediato y de por vida en Mitra a las 8 clases, a los 6 materiales descargables y a las actualizaciones futuras."
           align="center"
         />
         <div className="max-w-2xl mx-auto">
@@ -180,23 +267,27 @@ export default function EmulsionEnergeticaPage() {
             productKey={PRODUCT.key}
             eyebrow="Lo que incluye y lo que vale"
             ctaLabel={`Sí, quiero transformar mi energía — ${PRODUCT.displayPrice}`}
-            note="IVA incluido · pago único · acceso de por vida"
+            note="IVA incluido · pago único · acceso de por vida en Mitra"
           />
-          <p className="mt-6 text-center text-sm text-text-muted flex items-center justify-center gap-1.5">
-            <Shield className="w-4 h-4" aria-hidden="true" />
-            Pago seguro con Stripe · Cifrado SSL
+          <p className="mt-5 text-center text-sm text-[#8E4426] font-medium">
+            <Link href="/black-friday" className="underline underline-offset-4">
+              ¿Prefieres llevarte Emulsión + Guía impresa + Agenda digital juntas por 89 €? Ver Pack Black Friday →
+            </Link>
           </p>
         </div>
       </LandingSection>
 
-      <LandingSection tone="surface">
-        <GuaranteeBlock signature="Ainara" signatureRole="Mentora en autoconfianza y regulación emocional">
+      <LandingSection>
+        <GuaranteeBlock
+          signature="Ainara"
+          signatureRole="Mentora en autoconfianza y regulación emocional"
+        >
           Si durante los primeros 7 días sientes que esta formación no es para
           ti, te devolvemos tu inversión completa. Sin preguntas, sin juicios.
         </GuaranteeBlock>
       </LandingSection>
 
-      <LandingSection id="preguntas">
+      <LandingSection id="preguntas" tone="surface">
         <SectionHeading eyebrow="Preguntas frecuentes" title="Resuelve tus dudas" />
         <FaqAccordion items={FAQ} />
       </LandingSection>
@@ -205,10 +296,14 @@ export default function EmulsionEnergeticaPage() {
         <FinalCtaCard
           icon={Sparkles}
           title="Tus emociones dejan de mandar cuando entiendes cómo funcionan."
-          description="Ocho lecciones y seis materiales para pasar de reaccionar a decidir, con acceso de por vida."
+          description="Ocho lecciones y seis materiales para pasar de reaccionar a decidir, con acceso de por vida en Mitra."
           actions={
             <>
-              <CheckoutButton productKey={PRODUCT.key}>
+              <CheckoutButton
+                variant="gold"
+                productKey={PRODUCT.key}
+                trackingLocation="emulsion_final"
+              >
                 Acceder ahora — {PRODUCT.displayPrice}
               </CheckoutButton>
               <a href="#lecciones" className={secondaryLink}>
@@ -219,14 +314,12 @@ export default function EmulsionEnergeticaPage() {
           footnote={
             <>
               <Shield className="w-3.5 h-3.5" aria-hidden="true" />
-              Pago 100% seguro · Stripe · 7 días de garantía
+              Pago 100% seguro · Stripe · Bizum, Tarjeta y Klarna · 7 días de garantía
             </>
           }
         />
       </LandingSection>
 
-      {/* El puente a 1:1 va después del CTA de compra: es continuidad para quien
-          ya ha decidido, no una salida antes de decidir. */}
       <LandingSection tone="surface">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
           <div>

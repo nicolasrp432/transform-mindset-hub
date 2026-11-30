@@ -1,5 +1,6 @@
 import ProductJourney from "@/components/landing/ProductJourney";
 import type { Metadata } from "next";
+import Link from "next/link";
 import BookShowcase from "@/components/products/BookShowcase";
 import BookPreview from "@/components/memory-book/BookPreview";
 import { GUIDE_SAMPLES } from "@/lib/product-samples";
@@ -19,14 +20,18 @@ import {
 } from "lucide-react";
 import CheckoutButton from "@/components/CheckoutButton";
 import {
+  BeforeAfterBridge,
+  EditorialStoryBand,
   FaqAccordion,
   FeatureGrid,
   FinalCtaCard,
+  GuaranteeBlock,
   LandingHero,
   LandingSection,
   ModulesSplitCard,
   OfferBanner,
   PainPointGrid,
+  PaymentMethodsStrip,
   SectionHeading,
   StickyMobileCta,
   TestimonialSplit,
@@ -42,8 +47,8 @@ const PDF = PRODUCTS.GUIA_PRACTICA;
 const IMPRESA = PRODUCTS.GUIA_PRACTICA_IMPRESA;
 
 const HERO_TRUST: readonly TrustItem[] = [
-  { icon: BadgeCheck, label: "Acceso inmediato" },
-  { icon: TimerReset, label: "Paso a paso" },
+  { icon: BadgeCheck, label: "80 págs. prácticas" },
+  { icon: TimerReset, label: "15 min al día" },
   { icon: HeartHandshake, label: "7 días de garantía" },
 ];
 
@@ -98,23 +103,23 @@ const MODULES: readonly ModuleItem[] = [
 const INCLUDES: readonly IconItem[] = [
   {
     icon: BookOpenText,
-    title: "Guía completa en PDF",
-    text: "+80 páginas de contenido práctico y profundo.",
+    title: "Guía completa (+80 págs.)",
+    text: "Disponible en PDF inmediato o edición impresa física en España.",
   },
   {
     icon: Zap,
     title: "Ejercicios paso a paso",
-    text: "Cada módulo incluye actividades concretas para avanzar.",
+    text: "Cada bloque aterriza la teoría en actividades concretas para avanzar.",
   },
   {
     icon: Brain,
     title: "Audio de meditación",
-    text: "Sesión guiada de mindfulness para integrar en tu rutina.",
+    text: "Sesión guiada de mindfulness para integrar en tu rutina diaria.",
   },
   {
     icon: Shield,
     title: "7 días de garantía",
-    text: "Si no es para ti, te devolvemos el 100% de tu inversión.",
+    text: "Si no es para ti, te devolvemos el 100% de tu inversión sin preguntas.",
   },
 ];
 
@@ -138,11 +143,16 @@ const TESTIMONIALS: readonly Testimonial[] = [
 const FAQ: readonly FaqItem[] = [
   {
     question: "¿En qué formatos puedo conseguir la guía?",
-    answer: `En PDF digital por ${PDF.displayPrice} (acceso inmediato para leer en móvil, tablet o computadora) o en edición impresa: ${IMPRESA.compareAtDisplayPrice} en Amazon o ${IMPRESA.displayPrice} pagando directamente por Stripe en esta página.`,
+    answer: `En PDF digital por ${PDF.displayPrice} (acceso inmediato para leer en móvil, tablet o computadora) o en edición impresa: ${IMPRESA.compareAtDisplayPrice} en Amazon o ${IMPRESA.displayPrice} pagando directamente por Stripe en esta página con envío en España.`,
   },
   {
     question: "¿Por qué es más barata por Stripe que en Amazon?",
     answer: `Al pagar la edición impresa directamente por Stripe te aplicamos un descuento (${IMPRESA.displayPrice} en lugar de los ${IMPRESA.compareAtDisplayPrice} de Amazon), porque evitamos las comisiones del marketplace.`,
+  },
+  {
+    question: "¿Puedo pagar con Bizum o a plazos?",
+    answer:
+      "Sí. Todos los pagos se realizan en la pasarela oficial de Stripe y puedes elegir Bizum, Tarjeta (Visa/Mastercard), Apple Pay, Google Pay o Klarna.",
   },
   {
     question: "¿Necesito experiencia previa?",
@@ -154,34 +164,30 @@ const FAQ: readonly FaqItem[] = [
     answer:
       "Con 15 a 20 minutos diarios puedes integrar el método sin complicarte y empezar a notar cambios sostenibles.",
   },
-  {
-    question: "¿El pago es seguro?",
-    answer:
-      "Sí. Procesamos todos los pagos a través de Stripe, la plataforma de pagos más segura del mundo, con cifrado SSL y cumplimiento PCI.",
-  },
 ];
 
 export const metadata: Metadata = {
   title: "Guía Práctica de Transformación Integral | Ainara",
   description:
-    "Silencia tu mente crítica, gestiona la ansiedad y reconecta con tu autoestima en menos de 21 días. Guía práctica con ejercicios, mindfulness y seguimiento.",
+    "Silencia tu mente crítica, gestiona la ansiedad y reconecta con tu autoestima en menos de 21 días. Guía práctica en PDF o edición impresa con ejercicios y mindfulness.",
   openGraph: {
     title: "Guía Práctica de Transformación Integral | Ainara",
     description:
-      "Un método claro para reducir ansiedad, ordenar emociones y reconectar con tu poder interior.",
+      "Un método claro de 80 páginas para reducir ansiedad, ordenar emociones y reconectar con tu poder interior.",
     type: "website",
+    images: ["/images/editorial/guia-ritual.webp"],
   },
 };
 
 const secondaryLink =
-  "inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-full font-medium tracking-wide text-text hover:bg-surface transition-colors duration-300";
+  "inline-flex items-center justify-center gap-2 px-7 py-4 border border-border rounded-full font-medium text-[15px] tracking-wide text-text hover:bg-surface transition-colors duration-300";
 
 export default function GuiaPracticaPage() {
   return (
     <main data-accent="stone" className="has-sticky-cta">
       <OfferBanner>
-        🔥 Guía Práctica desde <strong>{PDF.displayPrice}</strong> · PDF o
-        impresa
+        Guía Integral de 80 páginas desde <strong>{PDF.displayPrice}</strong> ·
+        PDF inmediato o edición impresa · Bizum y Tarjeta
       </OfferBanner>
 
       <LandingSection
@@ -189,41 +195,112 @@ export default function GuiaPracticaPage() {
         containerClassName="relative z-10"
       >
         <LandingHero
-          badge="GUÍA PRÁCTICA / PDF + EDICIÓN IMPRESA"
-          title={<>Menos autocrítica.<br /><em>Más espacio para ti.</em></>}
-          lead="Lecturas, ejercicios y prácticas de reflexión para observar tus emociones y trabajar la relación contigo, a tu ritmo."
+          badge="GUÍA PRÁCTICA · PDF + EDICIÓN IMPRESA"
+          title={
+            <>
+              Menos autocrítica.
+              <br />
+              <em>Más espacio para ti.</em>
+            </>
+          }
+          lead="80 páginas de lecturas claras, rueda de la vida y ejercicios guiados para bajar la ansiedad, ordenar lo que sientes y reconstruir tu diálogo interno a tu ritmo."
           trust={HERO_TRUST}
           actions={
             <>
-              <CheckoutButton productKey={PDF.key}>
+              <CheckoutButton productKey={PDF.key} trackingLocation="guia_hero_pdf">
                 Descargar PDF — {PDF.displayPrice}
               </CheckoutButton>
               <a href="#precios" className={secondaryLink}>
-                Ver opciones (PDF / impresa)
+                Ver edición impresa ({IMPRESA.displayPrice})
               </a>
             </>
           }
-          visual={
-            <BookShowcase product="guide" priority />
-          }
-        />
+          visual={<BookShowcase product="guide" priority />}
+        >
+          <PaymentMethodsStrip tone="light" className="pt-2" />
+        </LandingHero>
       </LandingSection>
-      <nav className="sales-section-nav container-editorial" aria-label="Secciones de este recurso"><a href="#contenido">Qué incluye</a><a href="#precios">Formatos y precio</a><a href="#preguntas">Preguntas frecuentes</a></nav>
+
+      <nav
+        className="sales-section-nav container-editorial"
+        aria-label="Secciones de este recurso"
+      >
+        <a href="#por-dentro">Páginas reales</a>
+        <a href="#contenido">Qué incluye</a>
+        <a href="#precios">Formatos y precio</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+
       <ProductJourney kind="resource" />
-      <LandingSection>
-        <SectionHeading eyebrow="PÁGINAS REALES" title="Antes de elegirla, ábrela." />
-        <div className="max-w-4xl mx-auto"><BookPreview samples={GUIDE_SAMPLES} basePath="/images/products" aspectRatio="792 / 612" /></div>
+
+      <LandingSection id="por-dentro">
+        <SectionHeading
+          eyebrow="PÁGINAS REALES"
+          title="Antes de elegirla, ábrela."
+          description="Explora páginas reales de la edición impresa para comprobar su claridad, tono y enfoque práctico."
+        />
+        <div className="max-w-4xl mx-auto">
+          <BookPreview
+            samples={GUIDE_SAMPLES}
+            basePath="/images/products"
+            aspectRatio="792 / 612"
+          />
+        </div>
       </LandingSection>
 
       <LandingSection tone="surface">
+        <EditorialStoryBand
+          imageSrc="/images/editorial/guia-ritual.webp"
+          imageAlt="Cuaderno abierto junto a una taza de infusión y una rama de olivo bajo luz suave de mañana"
+          eyebrow="UN RITUAL QUE SÍ PUEDES SOSTENER"
+          title={
+            <>
+              Quince minutos sin pantallas para{" "}
+              <em className="italic text-[#284B40]">escucharte en calma</em>
+            </>
+          }
+          description="Esta guía nació para sacarte del ruido de las redes y las frases rápidas. Te sientas con un bolígrafo, respondes preguntas pensadas desde la psicología y la inteligencia emocional, y empiezas a ver claridad sobre el papel."
+          quote="Cuando pones nombre a lo que sientes, deja de arrastrarte y empieza a mostrarte qué necesitas."
+          bullets={[
+            "Pensada para leer, subrayar y volver a ella cada vez que lo necesites.",
+            "Sin teoría densa ni ejercicios imposibles: pasos claros para la vida real.",
+            "Ideal tanto en formato PDF inmediato como en libro impreso en casa.",
+          ]}
+          action={
+            <a href="#precios" className="inline-flex items-center gap-2 font-semibold text-[#284B40] underline underline-offset-4">
+              Elegir formato PDF o impreso
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          }
+        />
+      </LandingSection>
+
+      <LandingSection>
         <SectionHeading
           eyebrow="Identificación"
           title="¿Te suena familiar alguna de estas situaciones?"
         />
         <PainPointGrid items={PAIN_POINTS} />
+        <div className="mt-10">
+          <BeforeAfterBridge
+            accent="olive"
+            beforeTitle="Vivir atrapada en el ruido mental"
+            beforeItems={[
+              "Hablar contigo misma con una dureza que jamás usarías con alguien a quien quieres.",
+              "Sentir ansiedad difusa sin saber exactamente qué emoción te está pidiendo atención.",
+              "Leer consejos sueltos que se olvidan en cuanto llega una semana complicada.",
+            ]}
+            afterTitle="Volver a tu centro con un mapa claro"
+            afterItems={[
+              "Detectar al momento cuándo habla tu crítico interno y responderle con calma.",
+              "Usar la Rueda de la Vida y ejercicios escritos para ordenar tus prioridades.",
+              "Tener un cuaderno práctico y un audio guiado a los que volver siempre.",
+            ]}
+          />
+        </div>
       </LandingSection>
 
-      <LandingSection id="contenido">
+      <LandingSection id="contenido" tone="surface">
         <SectionHeading eyebrow="Contenido" title="Lo que descubrirás dentro" />
         <ModulesSplitCard
           badge="Módulo central"
@@ -234,12 +311,12 @@ export default function GuiaPracticaPage() {
         />
       </LandingSection>
 
-      <LandingSection tone="surface">
+      <LandingSection>
         <SectionHeading eyebrow="Incluido" title="Todo lo que recibes" />
         <FeatureGrid items={INCLUDES} />
       </LandingSection>
 
-      <LandingSection>
+      <LandingSection tone="surface">
         <TestimonialSplit
           eyebrow="Prueba social"
           title="Historias reales de transformación"
@@ -248,104 +325,137 @@ export default function GuiaPracticaPage() {
         />
       </LandingSection>
 
-      {/* Precios: es la sección con la oferta concreta de esta página, así que
-          se mantiene explícita en vez de esconderse tras un componente. */}
-      <LandingSection id="precios" tone="surface">
+      <LandingSection id="precios">
         <SectionHeading
-          eyebrow="Precios"
+          eyebrow="Formatos y precios"
           title="Elige cómo quieres tu guía"
-          description="El mismo contenido en dos formatos. Paga de forma segura con Stripe o consíguela impresa en Amazon."
+          description="El mismo contenido de 80 páginas en dos formatos. Pago directo por Stripe con Bizum, Tarjeta o Klarna."
         />
 
         <div className="grid gap-6 lg:grid-cols-2 items-stretch">
-          <article className="relative flex flex-col rounded-[2rem] bg-primary text-white p-8 md:p-10 shadow-lg overflow-hidden">
+          <article className="relative flex flex-col justify-between rounded-[2rem] bg-[#162720] text-white p-8 md:p-10 shadow-xl overflow-hidden">
             <div
               className="pointer-events-none absolute top-0 right-0 w-72 h-72 rounded-full bg-white/5 -translate-y-1/2 translate-x-1/3"
               aria-hidden="true"
             />
-            <span className="relative z-10 inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 text-xs uppercase tracking-[0.25em]">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Más popular
-            </span>
-            <div className="relative z-10 mt-6">
-              <h3 className="text-white">{PDF.shortName}</h3>
-              <p className="mt-2 text-white/80">
-                Acceso inmediato · descarga al instante tras el pago.
+            <div className="relative z-10">
+              <span className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[#C98A6F]/25 border border-[#C98A6F]/50 text-xs font-semibold uppercase tracking-[0.22em] text-[#F1C3AE]">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Acceso inmediato
+              </span>
+              <h3 className="mt-5 text-white text-3xl">{PDF.shortName}</h3>
+              <p className="mt-2 text-[#CBD6CE]">
+                Descarga al instante tras el pago para leer en móvil, tablet o imprimir.
               </p>
-              <div className="mt-6 flex items-baseline gap-2">
+              <div className="mt-6 flex items-baseline gap-2.5">
                 <span className="text-5xl font-serif text-white">
                   {PDF.displayPrice}
                 </span>
-                <span className="text-sm text-white/60">pago único</span>
+                <span className="text-sm text-[#B4C3B9]">pago único · IVA incluido</span>
               </div>
+              <ul className="mt-6 space-y-3 text-sm text-[#E5ECE7]">
+                {[
+                  "+80 páginas prácticas en PDF",
+                  "Ejercicios paso a paso + audio de meditación",
+                  "Descarga inmediata tras el pago",
+                  "7 días de garantía sin preguntas",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#E2A58A] shrink-0" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="relative z-10 mt-6 space-y-3 text-sm text-white/85">
-              {[
-                "+80 páginas en PDF",
-                "Ejercicios y audio de meditación",
-                "7 días de garantía",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="relative z-10 mt-8">
-              <CheckoutButton variant="inverse" productKey={PDF.key}>
+            <div className="relative z-10 mt-8 space-y-4">
+              <CheckoutButton
+                variant="terracotta"
+                productKey={PDF.key}
+                trackingLocation="guia_pricing_pdf"
+                className="w-full"
+              >
                 Descargar PDF — {PDF.displayPrice}
               </CheckoutButton>
+              <p className="text-center text-xs text-[#B4C3B9]">
+                Bizum · Tarjeta · Apple / Google Pay · Klarna
+              </p>
             </div>
           </article>
 
-          <article className="flex flex-col rounded-[2rem] bg-white border border-border p-8 md:p-10 shadow-sm">
-            <span className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary/40 text-xs uppercase tracking-[0.25em] text-text-subtle">
-              <BookOpenText className="w-3.5 h-3.5" aria-hidden="true" /> Edición
-              impresa
-            </span>
-            <div className="mt-6">
-              <h3>Guía impresa en casa</h3>
-              <p className="mt-2 text-text-muted">
-                El libro físico para leer, subrayar y conservar.
+          <article className="flex flex-col justify-between rounded-[2rem] bg-white border border-[#DCE5DE] p-8 md:p-10 shadow-sm">
+            <div>
+              <span className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[#ECF3ED] text-xs font-semibold uppercase tracking-[0.22em] text-[#1F4236]">
+                <BookOpenText className="w-3.5 h-3.5" aria-hidden="true" /> Edición impresa · España
+              </span>
+              <h3 className="mt-5 text-3xl text-[#192820]">Guía impresa en tu casa</h3>
+              <p className="mt-2 text-[#4D5E55]">
+                El libro físico de 80 páginas para leer sin pantallas, subrayar y conservar.
               </p>
               <div className="mt-6 flex items-baseline gap-3">
-                <span className="text-5xl font-serif text-text">
+                <span className="text-5xl font-serif text-[#192820]">
                   {IMPRESA.displayPrice}
                 </span>
-                <span className="text-lg text-text-subtle line-through">
+                <span className="text-lg text-[#6B7A72] line-through">
                   {IMPRESA.compareAtDisplayPrice}
                 </span>
+                <span className="rounded-full bg-[#F7EBE3] px-2.5 py-0.5 text-xs font-semibold text-[#8E4426]">
+                  Ahorras 2,50 € directo
+                </span>
               </div>
-              <p className="mt-1 text-sm text-mark font-medium">
-                Ahorra pagando directamente por Stripe.
-              </p>
+              <ul className="mt-6 space-y-3 text-sm text-[#2B3E35]">
+                {[
+                  "Edición impresa física de 80 páginas",
+                  "Envío directo a cualquier dirección de España",
+                  "Precio más bajo que en Amazon al comprar directo",
+                  "Pago seguro con Bizum, Tarjeta o Klarna",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#284B40] shrink-0" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="mt-8 flex flex-col gap-3">
-              <CheckoutButton productKey={IMPRESA.key}>
+              <CheckoutButton
+                productKey={IMPRESA.key}
+                trackingLocation="guia_pricing_impresa"
+                className="w-full"
+              >
                 Comprar impresa — {IMPRESA.displayPrice}
               </CheckoutButton>
               <a
                 href={IMPRESA.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={secondaryLink}
+                className={`${secondaryLink} w-full`}
               >
-                Comprar en Amazon — {IMPRESA.compareAtDisplayPrice}
+                O comprar en Amazon — {IMPRESA.compareAtDisplayPrice}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </article>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-text-muted">
-          <span className="flex items-center gap-1.5">
-            <Shield className="w-4 h-4 text-mark" aria-hidden="true" /> Pago
-            seguro con Stripe
-          </span>
-          <span className="flex items-center gap-1.5">
-            <HeartHandshake className="w-4 h-4 text-mark" aria-hidden="true" /> 7
-            días de garantía
-          </span>
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-[#DCE5DE] bg-[#FAF8F4] px-6 py-4">
+          <PaymentMethodsStrip tone="light" showShippingSpain />
+          <Link
+            href="/black-friday"
+            className="text-sm font-semibold text-[#8E4426] hover:underline shrink-0"
+          >
+            ¿Quieres la guía impresa + agenda + formación? Ver Pack 89 € →
+          </Link>
         </div>
+      </LandingSection>
+
+      <LandingSection tone="surface">
+        <GuaranteeBlock
+          signature="Ainara"
+          signatureRole="Mentora en inteligencia emocional y autoconfianza"
+        >
+          Si en los primeros 7 días sientes que esta guía no te aporta claridad
+          ni encaja contigo, me escribes y te devolvemos el 100% de tu inversión.
+          Sin preguntas.
+        </GuaranteeBlock>
       </LandingSection>
 
       <LandingSection id="preguntas">
@@ -360,24 +470,28 @@ export default function GuiaPracticaPage() {
           description="Si quieres salir del ruido mental y volver a sentirte en control, esta guía es el punto de partida."
           actions={
             <>
-              <CheckoutButton productKey={PDF.key}>
+              <CheckoutButton productKey={PDF.key} trackingLocation="guia_final_pdf">
                 Descargar PDF — {PDF.displayPrice}
               </CheckoutButton>
-              <a href="#precios" className={secondaryLink}>
-                Ver todas las opciones
-              </a>
+              <CheckoutButton
+                variant="inverse"
+                productKey={IMPRESA.key}
+                trackingLocation="guia_final_impresa"
+              >
+                Comprar impresa — {IMPRESA.displayPrice}
+              </CheckoutButton>
             </>
           }
           footnote={
             <>
               <Shield className="w-3.5 h-3.5" aria-hidden="true" />
-              Pago 100% seguro · Stripe · Cifrado SSL
+              Pago 100% seguro · Stripe · Bizum, Tarjeta y Klarna
             </>
           }
         />
       </LandingSection>
 
-      <StickyMobileCta productKey={PDF.key} label="Comprar" />
+      <StickyMobileCta productKey={PDF.key} label="Comprar PDF" />
     </main>
   );
 }

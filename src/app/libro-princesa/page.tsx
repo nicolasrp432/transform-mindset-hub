@@ -5,7 +5,9 @@ import Link from "next/link";
 import {
   BadgeCheck,
   BookOpenText,
+  CheckCircle2,
   Crown,
+  Gift,
   HeartHandshake,
   Shield,
   Sparkles,
@@ -13,12 +15,15 @@ import {
 } from "lucide-react";
 import CheckoutButton from "@/components/CheckoutButton";
 import {
+  EditorialStoryBand,
   FaqAccordion,
   FeatureGrid,
   FinalCtaCard,
+  GuaranteeBlock,
   LandingHero,
   LandingSection,
   OfferBanner,
+  PaymentMethodsStrip,
   PriceBand,
   SectionHeading,
   StickyMobileCta,
@@ -33,51 +38,71 @@ import { getProduct, PRODUCTS, type ProductKey } from "@/lib/products";
 const BLANDA = PRODUCTS.LIBRO_PRINCESA_TAPA_BLANDA;
 const DURA = PRODUCTS.LIBRO_PRINCESA_TAPA_DURA;
 
-/** Solo lo que no vive en PRODUCTS: título y precio salen del catálogo. */
-const EDITIONS: readonly { productKey: ProductKey; description: string }[] = [
+const EDITIONS: readonly {
+  productKey: ProductKey;
+  badge: string;
+  featured?: boolean;
+  description: string;
+  bullets: readonly string[];
+}[] = [
   {
     productKey: BLANDA.key,
-    description: "Edición estándar para lectura cómoda y ligera.",
+    badge: "Lectura ligera",
+    description:
+      "Edición física cómoda y ligera para llevar contigo, leer sin prisas y subrayar tus frases favoritas.",
+    bullets: [
+      "Encuadernación flexible de tacto agradable",
+      "Envío físico directo a cualquier dirección en España",
+      "Pago seguro con Bizum, Tarjeta o Klarna",
+    ],
   },
   {
     productKey: DURA.key,
-    description: "Edición premium para conservar y regalar.",
+    badge: "Edición coleccionista · Regalo",
+    featured: true,
+    description:
+      "Edición premium en tapa dura diseñada para atesorar en tu mesilla o regalar a una mujer especial.",
+    bullets: [
+      "Acabado rígido de larga duración para conservar o regalar",
+      "Ideal para compartir con hijas, madres o amigas",
+      "Envío físico a España · Pago con Bizum, Tarjeta o Klarna",
+    ],
   },
 ];
 
 const HERO_TRUST: readonly TrustItem[] = [
-  { icon: BadgeCheck, label: "Tapa blanda" },
-  { icon: HeartHandshake, label: "Tapa dura" },
-  { icon: Shield, label: "Stripe seguro" },
+  { icon: BookOpenText, label: "Tapa blanda y tapa dura" },
+  { icon: Truck, label: "Envío en España" },
+  { icon: Shield, label: "Bizum · Tarjeta · Klarna" },
 ];
 
 const FEATURED_BENEFITS = [
-  "Historia inspiradora sobre empoderamiento y sanación",
-  "Dos ediciones físicas disponibles en esta landing",
-  "Pago seguro con Stripe desde la página de venta",
-  "Envío del mensaje y confirmación tras la compra",
+  "Un cuento simbólico y adulto sobre recuperar tu valor propio",
+  "Metáforas delicadas para sanar heridas del pasado sin dureza",
+  "Disponible en tapa blanda y edición regalo en tapa dura",
+  "Cobro seguro en Stripe con envío directo a tu domicilio en España",
 ];
 
 const INCLUDES: readonly IconItem[] = [
   {
     icon: BookOpenText,
-    title: "Edición física",
-    text: "Un libro impreso para leer, conservar o regalar.",
+    title: "Edición física cuidada",
+    text: "Un libro impreso para leer despacio, atesorar y volver a él.",
   },
   {
     icon: Crown,
-    title: "Dos formatos",
-    text: "Tapa blanda y tapa dura según tu preferencia.",
+    title: "Símbolo de empoderamiento",
+    text: "Una metáfora poderosa sobre dejar de buscar aprobación fuera.",
+  },
+  {
+    icon: Gift,
+    title: "Regalo con significado",
+    text: "Muchas lectoras lo regalan a sus hijas, hermanas o amigas.",
   },
   {
     icon: Truck,
-    title: "Compra clara",
-    text: "Los precios mostrados corresponden a Amazon.",
-  },
-  {
-    icon: Shield,
-    title: "Stripe",
-    text: "Pago final seguro desde esta página.",
+    title: "Envío en España",
+    text: "Recogemos tu dirección en Stripe para enviártelo a casa.",
   },
 ];
 
@@ -100,48 +125,49 @@ const TESTIMONIALS: readonly Testimonial[] = [
 
 const FAQ: readonly FaqItem[] = [
   {
-    question: "¿Qué formato puedo comprar aquí?",
+    question: "¿Qué diferencia hay entre tapa blanda y tapa dura?",
     answer:
-      "En esta landing tienes disponibles las ediciones físicas en tapa blanda y tapa dura.",
+      "El contenido literario es el mismo. La tapa blanda (22,37 €) es ligera y manejable para lectura cotidiana; la tapa dura (26,84 €) tiene un acabado rígido de colección, ideal para conservar o regalar.",
   },
   {
-    question: "¿Los precios son los mismos que Amazon?",
+    question: "¿Dónde realizáis el envío físico?",
     answer:
-      "Sí. Los importes mostrados corresponden a los precios publicados en Amazon para cada edición.",
+      "Realizamos envíos a toda España. En la pasarela segura de Stripe podrás indicar tu dirección postal y teléfono de contacto para la entrega.",
   },
   {
-    question: "¿Cómo se procesa el pago?",
+    question: "¿Puedo pagar con Bizum o Klarna?",
     answer:
-      "El cobro se realiza de forma segura con Stripe desde esta página de venta.",
+      "Sí. Al elegir tu edición accederás al checkout oficial de Stripe donde puedes pagar con Bizum, Tarjeta, Apple Pay, Google Pay o Klarna.",
   },
   {
-    question: "¿Cuándo recibo la confirmación?",
+    question: "¿Es un libro infantil o para mujeres adultas?",
     answer:
-      "Después de pagar, recibirás la confirmación por correo con los siguientes pasos.",
+      "Es un cuento simbólico pensado principalmente para mujeres adultas que desean sanar su autoestima y recuperar su voz propia, aunque muchas madres también lo comparten con sus hijas.",
   },
 ];
 
 export const metadata: Metadata = {
   title: "La Princesa que perdió su corona | Libro físico",
   description:
-    "Compra la edición física de La Princesa que perdió su corona en tapa blanda o tapa dura con pago seguro por Stripe.",
+    "Un cuento simbólico sobre empoderamiento femenino, sanación emocional y valor propio. Disponible en tapa blanda y tapa dura con envío en España.",
   openGraph: {
     title: "La Princesa que perdió su corona | Libro físico",
     description:
-      "Tapa blanda y tapa dura con precios de referencia según Amazon y cobro seguro por Stripe.",
+      "Tapa blanda y tapa dura de colección. Paga de forma segura con Stripe (Bizum, Tarjeta o Klarna).",
     type: "website",
+    images: ["/images/editorial/princesa-corona.webp"],
   },
 };
 
 const secondaryLink =
-  "inline-flex items-center justify-center gap-2 px-8 py-4 border border-border rounded-full font-medium text-text hover:bg-surface transition-colors duration-300";
+  "inline-flex items-center justify-center gap-2 px-7 py-4 border border-border rounded-full font-medium text-[15px] text-text hover:bg-surface transition-colors duration-300";
 
 export default function LibroPrincesaPage() {
   return (
     <main data-accent="stone" className="has-sticky-cta">
       <OfferBanner>
-        <Shield className="w-3.5 h-3.5" aria-hidden="true" />
-        Libro físico disponible — pago seguro con Stripe
+        Edición física disponible · Tapa blanda ({BLANDA.displayPrice}) y Tapa
+        dura ({DURA.displayPrice}) · Envío en España
       </OfferBanner>
 
       <LandingSection
@@ -150,30 +176,37 @@ export default function LibroPrincesaPage() {
       >
         <LandingHero
           ratio="balanced"
-          badge="Edición física"
-          title="La Princesa que perdió su corona"
-          lead="Un cuento inspirador sobre el empoderamiento femenino, la sanación de las heridas del pasado y la búsqueda de la autoestima."
+          badge="CUENTO SIMBÓLICO · EDICIÓN FÍSICA"
+          title={
+            <>
+              La Princesa que perdió{" "}
+              <em>su corona</em>
+            </>
+          }
+          lead="Un relato íntimo sobre el empoderamiento femenino, la sanación de heridas del pasado y el momento exacto en el que dejas de entregar tu valor a quien no sabe sostenerlo."
           trust={HERO_TRUST}
           actions={
             <>
-              <CheckoutButton productKey={BLANDA.key}>
-                Comprar tapa blanda — {BLANDA.displayPrice}
+              <CheckoutButton
+                productKey={BLANDA.key}
+                trackingLocation="princesa_hero_blanda"
+              >
+                Tapa blanda — {BLANDA.displayPrice}
               </CheckoutButton>
-              <CheckoutButton variant="inverse" productKey={DURA.key}>
-                Comprar tapa dura — {DURA.displayPrice}
+              <CheckoutButton
+                variant="gold"
+                productKey={DURA.key}
+                trackingLocation="princesa_hero_dura"
+              >
+                Tapa dura — {DURA.displayPrice}
               </CheckoutButton>
             </>
           }
-          visual={
-            <BookShowcase product="princess" priority />
-          }
+          visual={<BookShowcase product="princess" priority />}
         >
-          <p className="text-sm text-text-muted">
-            Precios de referencia según Amazon. El cobro final en esta página se
-            procesa con Stripe.
-          </p>
+          <PaymentMethodsStrip tone="light" showShippingSpain className="pt-1" />
 
-          <ul className="grid gap-3 text-sm text-text-muted">
+          <ul className="grid gap-2.5 text-sm text-text-muted">
             {FEATURED_BENEFITS.map((benefit) => (
               <li key={benefit} className="flex items-center gap-2">
                 <BadgeCheck
@@ -186,52 +219,152 @@ export default function LibroPrincesaPage() {
           </ul>
         </LandingHero>
       </LandingSection>
-      <nav className="sales-section-nav container-editorial" aria-label="Secciones de este recurso"><a href="#contenido">Qué incluye</a><a href="#precios">Formatos y precio</a><a href="#preguntas">Preguntas frecuentes</a></nav>
+
+      <nav
+        className="sales-section-nav container-editorial"
+        aria-label="Secciones de este recurso"
+      >
+        <a href="#historia">La historia</a>
+        <a href="#contenido">Elegir edición</a>
+        <a href="#resenas">Lectores</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+
       <ProductJourney kind="resource" />
 
-      <LandingSection tone="surface" id="contenido">
+      {/* Bloque poético exclusivo: Pergamino cálido + Corona en oro cepillado */}
+      <LandingSection id="historia" tone="surface">
+        <EditorialStoryBand
+          theme="warm"
+          imageSrc="/images/editorial/princesa-corona.webp"
+          imageAlt="Corona minimalista dorada forjada a mano descansando sobre lino crema junto a una rama de olivo bajo luz de tarde"
+          eyebrow="EL SÍMBOLO DE LA CORONA"
+          title={
+            <>
+              Hay historias que no se leen solo con los ojos:{" "}
+              <em className="italic text-[#8A5F20]">se sienten como un espejo</em>
+            </>
+          }
+          description="A veces perdemos nuestra corona sin darnos cuenta: cediendo límites, intentando encajar o buscando que alguien desde fuera confirme cuánto valemos. Este libro te acompaña con ternura y lucidez a recordar que tu valor nunca estuvo en manos ajenas."
+          quote="La corona verdadera no la coloca nadie desde fuera: se elige cuando vuelves a mirarte con voz propia."
+          bullets={[
+            "Para ti, si estás cerrando una etapa y quieres recordar tu fuerza interior.",
+            "Para regalar a una hija, hermana o amiga que merece volver a brillar.",
+            "Lectura cálida, evocadora y atemporal que se queda contigo para siempre.",
+          ]}
+          action={
+            <CheckoutButton
+              variant="gold"
+              productKey={DURA.key}
+              trackingLocation="princesa_story_dura"
+            >
+              Conseguir edición tapa dura — {DURA.displayPrice}
+            </CheckoutButton>
+          }
+        />
+      </LandingSection>
+
+      <LandingSection id="contenido">
         <SectionHeading
           eyebrow="Versiones disponibles"
           title="Elige tu edición física"
+          description="Ambas ediciones se envían directamente a tu dirección en España a través de nuestra pasarela segura de Stripe."
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 items-stretch">
           {EDITIONS.map((edition) => {
             const product = getProduct(edition.productKey);
             return (
               <article
                 key={edition.productKey}
-                className="bg-white rounded-3xl p-6 md:p-8 border border-border shadow-sm hover:shadow-md transition-shadow duration-300"
+                className={`flex flex-col justify-between rounded-[2rem] p-7 md:p-9 transition-shadow duration-300 ${
+                  edition.featured
+                    ? "bg-[#192921] text-white border border-[#C49A45]/45 shadow-xl"
+                    : "bg-white border border-[#DCE5DE] shadow-sm hover:shadow-md"
+                }`}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-text-subtle">
-                      Amazon
-                    </p>
-                    <h3 className="mt-2">{product.shortName}</h3>
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${
+                          edition.featured
+                            ? "bg-[#C49A45]/20 text-[#EBD08A]"
+                            : "bg-[#ECF3ED] text-[#1F4236]"
+                        }`}
+                      >
+                        <Crown className="w-3.5 h-3.5" aria-hidden="true" />
+                        {edition.badge}
+                      </span>
+                      <h3
+                        className={`mt-4 text-3xl ${
+                          edition.featured ? "text-white" : "text-[#192820]"
+                        }`}
+                      >
+                        {product.shortName}
+                      </h3>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p
+                        className={`text-[11px] uppercase tracking-[0.2em] ${
+                          edition.featured ? "text-[#B4C3B9]" : "text-[#5D6F65]"
+                        }`}
+                      >
+                        Precio final
+                      </p>
+                      <p
+                        className={`mt-1 font-serif text-4xl font-medium ${
+                          edition.featured ? "text-[#EBD08A]" : "text-[#192820]"
+                        }`}
+                      >
+                        {product.displayPrice}
+                      </p>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-xs uppercase tracking-[0.25em] text-text-subtle">
-                      Precio
-                    </p>
-                    <p className="text-2xl md:text-3xl font-semibold text-text">
-                      {product.displayPrice}
-                    </p>
-                  </div>
+
+                  <p
+                    className={`mt-4 text-[15px] leading-relaxed ${
+                      edition.featured ? "text-[#D3DDD6]" : "text-[#4D5E55]"
+                    }`}
+                  >
+                    {edition.description}
+                  </p>
+
+                  <ul
+                    className={`mt-5 space-y-2.5 text-sm ${
+                      edition.featured ? "text-[#E6ECE7]" : "text-[#253A32]"
+                    }`}
+                  >
+                    {edition.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className={`w-4 h-4 mt-0.5 shrink-0 ${
+                            edition.featured ? "text-[#EBD08A]" : "text-[#284B40]"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <p className="mt-4 text-text-muted">{edition.description}</p>
-
-                <div className="mt-6 rounded-2xl bg-surface border border-border p-4 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-medium text-text">Pago por Stripe</p>
-                    <p className="text-sm text-text-muted">
-                      Cobro en la landing con checkout seguro.
-                    </p>
-                  </div>
-                  <CheckoutButton productKey={edition.productKey}>
-                    Pagar {product.displayPrice}
+                <div className="mt-8 space-y-3">
+                  <CheckoutButton
+                    variant={edition.featured ? "gold" : "primary"}
+                    productKey={edition.productKey}
+                    trackingLocation={`princesa_card_${edition.productKey}`}
+                    className="w-full"
+                  >
+                    Comprar {product.shortName} — {product.displayPrice}
                   </CheckoutButton>
+                  <p
+                    className={`text-center text-xs ${
+                      edition.featured ? "text-[#B4C3B9]" : "text-[#5D6F65]"
+                    }`}
+                  >
+                    Bizum · Tarjeta · Klarna · Envío en España
+                  </p>
                 </div>
               </article>
             );
@@ -239,37 +372,48 @@ export default function LibroPrincesaPage() {
         </div>
       </LandingSection>
 
-      <LandingSection>
+      <LandingSection tone="surface">
         <SectionHeading
-          eyebrow="Lo que incluye"
-          title="Todo lo que necesitas saber"
+          eyebrow="Lo que hace único a este libro"
+          title="Un objeto cuidado para leer y regalar"
         />
         <FeatureGrid items={INCLUDES} />
       </LandingSection>
 
-      <LandingSection tone="surface">
+      <LandingSection id="resenas">
         <TestimonialSplit
           eyebrow="Reseñas"
-          title="Lo que dicen los lectores"
+          title="Lo que dicen quienes ya lo han leído"
           description="Una historia para quienes quieren reconectar con su valor y su voz interior."
           items={TESTIMONIALS}
         />
       </LandingSection>
 
-      <LandingSection id="precios">
+      <LandingSection id="precios" tone="surface">
         <PriceBand
           productKey={BLANDA.key}
-          eyebrow="Compra segura"
-          title="Elige tu edición y paga con Stripe"
-          description="Los precios visibles son los publicados en Amazon para cada formato. Aquí haces el pago final de manera segura."
+          eyebrow="Edición física · España"
+          title="Llévate esta historia a casa"
+          description="Elige tu edición y completa tu pedido en 30 segundos con Bizum, Tarjeta o Klarna."
           badges={[
-            { icon: Shield, label: "Stripe" },
-            { icon: HeartHandshake, label: "Edición física" },
+            { icon: Shield, label: "Bizum · Tarjeta · Klarna" },
+            { icon: HeartHandshake, label: "Envío en España" },
           ]}
           priceLabel="Desde"
           priceNote="Tapa blanda · pago único"
-          ctaLabel="Comprar ahora"
+          ctaLabel={`Comprar ahora — ${BLANDA.displayPrice}`}
         />
+      </LandingSection>
+
+      <LandingSection>
+        <GuaranteeBlock
+          signature="Ainara"
+          signatureRole="Autora de «La Princesa que perdió su corona»"
+        >
+          Tu compra está protegida por Stripe y nuestro acompañamiento directo.
+          Si tienes cualquier duda con tu envío o quieres dedicarlo como regalo,
+          escríbeme y lo cuidamos juntas.
+        </GuaranteeBlock>
       </LandingSection>
 
       <LandingSection tone="surface" id="preguntas">
@@ -284,10 +428,17 @@ export default function LibroPrincesaPage() {
           description="Lleva contigo esta historia en el formato que prefieras y completa tu compra con Stripe."
           actions={
             <>
-              <CheckoutButton productKey={BLANDA.key}>
+              <CheckoutButton
+                productKey={BLANDA.key}
+                trackingLocation="princesa_final_blanda"
+              >
                 Tapa blanda — {BLANDA.displayPrice}
               </CheckoutButton>
-              <CheckoutButton variant="inverse" productKey={DURA.key}>
+              <CheckoutButton
+                variant="gold"
+                productKey={DURA.key}
+                trackingLocation="princesa_final_dura"
+              >
                 Tapa dura — {DURA.displayPrice}
               </CheckoutButton>
             </>
@@ -295,13 +446,13 @@ export default function LibroPrincesaPage() {
           footnote={
             <>
               <Shield className="w-3.5 h-3.5" aria-hidden="true" />
-              Precios Amazon · pago seguro con Stripe
+              Envío en España · Stripe · Bizum, Tarjeta y Klarna
             </>
           }
         >
           <div className="mt-8">
-            <Link href="/" className={secondaryLink}>
-              Volver al inicio
+            <Link href="/herramientas" className={secondaryLink}>
+              Ver todas las herramientas
             </Link>
           </div>
         </FinalCtaCard>

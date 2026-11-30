@@ -1,4 +1,6 @@
+export { default as BeforeAfterBridge } from "./BeforeAfterBridge";
 export { default as CountdownToMonthEnd } from "./CountdownToMonthEnd";
+export { default as EditorialStoryBand } from "./EditorialStoryBand";
 export { default as FaqAccordion } from "./FaqAccordion";
 export { default as FeatureGrid } from "./FeatureGrid";
 export { default as FinalCtaCard } from "./FinalCtaCard";
@@ -8,6 +10,7 @@ export { default as LandingSection } from "./LandingSection";
 export { default as ModulesSplitCard } from "./ModulesSplitCard";
 export { default as OfferBanner } from "./OfferBanner";
 export { default as PainPointGrid } from "./PainPointGrid";
+export { default as PaymentMethodsStrip } from "./PaymentMethodsStrip";
 export { default as PlatformHero } from "./PlatformHero";
 export { default as PriceAnchor } from "./PriceAnchor";
 export { default as PriceBand } from "./PriceBand";

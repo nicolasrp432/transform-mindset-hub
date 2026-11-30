@@ -35,10 +35,12 @@ export type ProductDefinition = {
   /** Importe que se cobra, en céntimos. */
   unitAmount: number;
   displayPrice: string;
+  /** Enlace oficial de pago directo en Stripe (Payment Link live). */
+  stripePaymentLink?: string;
   /** Precio de referencia tachado (p. ej. el de Amazon). */
   compareAtDisplayPrice?: string;
   compareAtLabel?: string;
-  /** Enlace de compra externo (Amazon). */
+  /** Enlace de compra externo alternativo (p. ej. Amazon). */
   externalUrl?: string;
   /** Desglose de valor para el anclaje de precio de los programas. */
   valueStack?: readonly ValueStackItem[];
@@ -58,6 +60,7 @@ export const PRODUCTS = {
     currency: "eur",
     unitAmount: 4700,
     displayPrice: "47 €",
+    stripePaymentLink: "https://buy.stripe.com/9B6bJ14r5eZa86yeoL3sI01",
     valueStack: [
       { label: "Programa Re-Conéctate — 6 semanas de contenido", amount: 24700 },
       { label: "Mini curso «5 ejercicios para silenciar la voz crítica»", amount: 9700 },
@@ -78,6 +81,7 @@ export const PRODUCTS = {
     currency: "eur",
     unitAmount: 6700,
     displayPrice: "67 €",
+    stripePaymentLink: "https://buy.stripe.com/7sY7sLbTxg3eeuW5Sf3sI02",
     valueStack: [
       { label: "Formación completa — 8 lecciones", amount: 29700 },
       { label: "Auditoría Mental + Termómetro Emocional (PDF)", amount: 6700 },
@@ -99,6 +103,7 @@ export const PRODUCTS = {
     currency: "eur",
     unitAmount: 1200,
     displayPrice: "12 €",
+    stripePaymentLink: "https://buy.stripe.com/3cI9ATaPt04g9aC94r3sI03",
     href: "/guia-practica",
     successPath: "/guia-practica/exito",
     cancelPath: "/guia-practica",
@@ -113,6 +118,7 @@ export const PRODUCTS = {
     currency: "eur",
     unitAmount: 1800,
     displayPrice: "18 €",
+    stripePaymentLink: "https://buy.stripe.com/dRm14n5v904g9aC6Wj3sI04",
     compareAtDisplayPrice: "20,50 €",
     compareAtLabel: "en Amazon",
     externalUrl: "https://amzn.eu/d/0g8E9jIm",
@@ -130,6 +136,7 @@ export const PRODUCTS = {
     currency: "eur",
     unitAmount: 1900,
     displayPrice: "19 €",
+    stripePaymentLink: "https://buy.stripe.com/4gM14naPtcR2biK2G33sI05",
     href: "/agenda-reflexion",
     successPath: "/agenda-reflexion/exito",
     cancelPath: "/agenda-reflexion",
@@ -144,6 +151,7 @@ export const PRODUCTS = {
     currency: "eur",
     unitAmount: 2237,
     displayPrice: "22,37 €",
+    stripePaymentLink: "https://buy.stripe.com/3cI00jf5J7wI72u1BZ3sI06",
     href: "/libro-princesa",
     successPath: "/libro-princesa/exito",
     cancelPath: "/libro-princesa",
@@ -158,6 +166,7 @@ export const PRODUCTS = {
     currency: "eur",
     unitAmount: 2684,
     displayPrice: "26,84 €",
+    stripePaymentLink: "https://buy.stripe.com/cNi00j9LpaIU5Yq4Ob3sI07",
     href: "/libro-princesa",
     successPath: "/libro-princesa/exito",
     cancelPath: "/libro-princesa",
@@ -172,6 +181,7 @@ export const PRODUCTS = {
     currency: "eur",
     unitAmount: 8900,
     displayPrice: "89 €",
+    stripePaymentLink: "https://buy.stripe.com/cNi7sL9Lp4kwfz02G33sI00",
     compareAtDisplayPrice: "159 €",
     compareAtLabel: "precio habitual",
     externalUrl: "https://buy.stripe.com/cNi7sL9Lp4kwfz02G33sI00",

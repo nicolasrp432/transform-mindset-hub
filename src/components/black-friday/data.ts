@@ -155,4 +155,9 @@ export const PACK_FAQ = [
     answer:
       "Tienes 7 días de garantía sin preguntas. Me escribes y gestionamos la devolución con total tranquilidad.",
   },
+  {
+    question: "¿Puedo pagar con Bizum o a plazos?",
+    answer:
+      "Sí. Al abrir el checkout seguro de Stripe puedes pagar al instante con Bizum, Tarjeta (Visa/Mastercard), Apple Pay, Google Pay o fraccionar el pago con Klarna.",
+  },
 ] as const;

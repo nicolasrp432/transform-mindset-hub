@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CheckCircle2 } from "lucide-react";
 import CheckoutButton from "@/components/CheckoutButton";
+import PaymentMethodsStrip from "./PaymentMethodsStrip";
 import {
   formatAmount,
   getProduct,
@@ -78,10 +79,14 @@ export default function PriceAnchor({
         {note && <p className="mt-2 text-sm text-text-muted">{note}</p>}
       </div>
 
-      <div className="mt-8 flex justify-center">
+      <div className="mt-8 flex flex-col items-center gap-5">
         <CheckoutButton productKey={productKey} className="w-full sm:w-auto">
           {ctaLabel}
         </CheckoutButton>
+        <PaymentMethodsStrip
+          tone="light"
+          className="items-center text-center [&_div]:justify-center [&_p]:justify-center"
+        />
       </div>
     </div>
   );

@@ -235,7 +235,7 @@ export function AinaraChat({ open, onClose }: AinaraChatProps) {
                 <div>
                   <p
                     id="ainara-chat-title"
-                    className="margin-0 font-serif text-base font-semibold text-[#253A32] leading-tight"
+                    className="margin-0 font-serif text-[16px] font-semibold text-[#253A32] leading-tight"
                   >
                     Asistente de Ainara
                   </p>

@@ -45,9 +45,9 @@ export default function PackShowcase() {
     reduced
       ? { initial: false as const, animate: { rotate } }
       : {
-          initial: { opacity: 0, y: 40, rotate: rotate * 1.6 },
+          initial: { opacity: 1, y: 12, rotate: rotate * 1.15 },
           animate: { opacity: 1, y: 0, rotate },
-          transition: { duration: 0.9, delay, ease: EASE },
+          transition: { duration: 0.65, delay, ease: EASE },
         };
 
   return (

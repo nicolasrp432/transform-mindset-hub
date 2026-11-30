@@ -145,9 +145,29 @@ export default function HerramientasPage() {
           </Link>
         ))}
       </section>
-      <div className="editorial-wrap pb-12 text-sm text-text-muted">
-        ¿Buscas la agenda digital actual? <Link href={PRODUCTS.AGENDA_REFLEXION.href} className="editorial-link">Agenda de Reflexión — {PRODUCTS.AGENDA_REFLEXION.displayPrice}</Link>
-        <p className="mt-2">Es una edición distinta de la agenda anual 2027, todavía en preparación.</p>
+      <div className="editorial-wrap pb-12">
+        <div className="rounded-[1.75rem] border border-[#DCE5DE] bg-[#F5F8F6] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#284B40]">
+              Edición digital disponible hoy · Descarga inmediata
+            </p>
+            <p className="mt-1.5 text-[16px] text-[#192820]">
+              ¿Buscas la agenda digital actual?{" "}
+              <Link href={PRODUCTS.AGENDA_REFLEXION.href} className="editorial-link">
+                Agenda de Reflexión — {PRODUCTS.AGENDA_REFLEXION.displayPrice}
+              </Link>
+            </p>
+            <p className="mt-1.5 text-sm text-[#4D5E55]">
+              Es una edición distinta de la agenda anual 2027, todavía en preparación. Todos los recursos de pago aceptan Bizum, Tarjeta y Klarna vía Stripe.
+            </p>
+          </div>
+          <Link
+            href="/black-friday"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#141D17] hover:bg-[#284B40] px-6 py-3.5 text-sm font-semibold text-white transition-colors shrink-0"
+          >
+            Ver Pack «Empezar por dentro» · 89 € →
+          </Link>
+        </div>
       </div>
       <section className="resource-platform">
         <div className="editorial-wrap">

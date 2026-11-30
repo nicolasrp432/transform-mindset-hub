@@ -1,19 +1,16 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
 import { Gift, BookOpen, Users } from "lucide-react";
 import CheckoutButton from "@/components/CheckoutButton";
 import { formatAmount, PRODUCTS } from "@/lib/products";
 
-// Los tres bonos son las entradas 2-4 del desglose de valor del programa, así
-// que sus importes salen de products.ts y no pueden desalinearse del anclaje.
 const BONUS_VALUES = PRODUCTS.RE_CONECTATE.valueStack.slice(1);
 
 const Bonuses = () => {
   const icons = [
-    <Gift key="gift" className="w-8 h-8 text-text" />,
-    <BookOpen key="book" className="w-8 h-8 text-text" />,
-    <Users key="users" className="w-8 h-8 text-text" />,
+    <Gift key="gift" className="w-6 h-6 text-[#A6634B]" aria-hidden="true" />,
+    <BookOpen key="book" className="w-6 h-6 text-[#A6634B]" aria-hidden="true" />,
+    <Users key="users" className="w-6 h-6 text-[#A6634B]" aria-hidden="true" />,
   ];
 
   const bonusesData = BONUS_VALUES.map((bonus, index) => ({
@@ -28,27 +25,62 @@ const Bonuses = () => {
   );
 
   return (
-    <section className="py-16 px-4 bg-base">
+    <section className="py-16 sm:py-24 px-4 bg-[#FAF7F3] border-y border-[#E7DDD3]">
       <div className="max-w-5xl mx-auto text-center space-y-12">
-        <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.8, ease: "easeOut" }} className="space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold leading-tight text-balance">¡Y eso no es todo! Recibe estos bonos exclusivos</h2>
-          <p className="text-lg md:text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed text-balance">Para potenciar tu transformación, he preparado estos regalos que complementarán tu camino.</p>
-        </motion.div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {bonusesData.map((bonus, index) => (
-            <motion.div key={index} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }} className="bg-white rounded-3xl p-6 space-y-4 shadow-xl shadow-primary/10 border border-white hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300">
-              <div className="flex justify-center items-center w-14 h-14 rounded-full bg-base mx-auto">{bonus.icon}</div>
-              <h3 className="text-xl font-semibold text-text">{bonus.title}</h3>
-              <p className="text-lg font-bold text-primary">Valor: {bonus.value}</p>
-            </motion.div>
+        <div className="space-y-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9E5B40]">
+            Bonos incluidos sin coste extra
+          </p>
+          <h2 className="text-3xl md:text-5xl font-serif text-[#192820] leading-tight text-balance">
+            Tres recursos extra para sostener tu cambio
+          </h2>
+          <p className="text-[16px] md:text-lg text-[#4D5E55] max-w-2xl mx-auto leading-relaxed text-balance">
+            Al entrar en Re-Conéctate recibes también estos tres complementos
+            valorados en {bonusesTotal}.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {bonusesData.map((bonus) => (
+            <div
+              key={bonus.title}
+              className="bg-white rounded-[1.75rem] p-7 space-y-4 shadow-sm border border-[#E7DDD3] text-left flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex justify-center items-center w-12 h-12 rounded-2xl bg-[#FBF1EC]">
+                    {bonus.icon}
+                  </div>
+                  <span className="rounded-full bg-[#ECF3ED] px-3 py-1 text-xs font-semibold text-[#1F4236]">
+                    Incluido
+                  </span>
+                </div>
+                <h3 className="mt-5 text-xl font-serif text-[#192820] leading-snug">
+                  {bonus.title}
+                </h3>
+              </div>
+              <p className="pt-3 border-t border-[#F0EAE3] text-sm font-semibold text-[#8E523A]">
+                Valor por separado: {bonus.value}
+              </p>
+            </div>
           ))}
         </div>
-        <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }} className="space-y-6 pt-6">
-          <p className="text-2xl md:text-3xl font-bold text-text">Valor total en bonos: <span className="text-primary">{bonusesTotal}</span></p>
-          <motion.div whileHover={{ scale: 1.05, y: -5 }} whileTap={{ scale: 0.95 }} transition={{ type: "spring", stiffness: 400, damping: 10 }}>
-            <CheckoutButton productKey={PRODUCTS.RE_CONECTATE.key} className="px-8 py-6 text-base sm:text-lg shadow-lg shadow-primary/20 transition-all duration-300 hover:shadow-xl hover:shadow-primary/30">🌸 Sí, quiero mis bonos</CheckoutButton>
-          </motion.div>
-        </motion.div>
+
+        <div className="space-y-5 pt-2">
+          <p className="text-xl md:text-2xl font-serif text-[#192820]">
+            Valor total en bonos:{" "}
+            <span className="line-through text-[#6B7A72]">{bonusesTotal}</span>{" "}
+            <span className="text-[#284B40] font-semibold">· Hoy incluidos</span>
+          </p>
+          <CheckoutButton
+            variant="terracotta"
+            productKey={PRODUCTS.RE_CONECTATE.key}
+            trackingLocation="reconectate_bonuses"
+            className="px-9 py-4 text-[16px]"
+          >
+            Quiero Re-Conéctate + los 3 bonos — {PRODUCTS.RE_CONECTATE.displayPrice}
+          </CheckoutButton>
+        </div>
       </div>
     </section>
   );

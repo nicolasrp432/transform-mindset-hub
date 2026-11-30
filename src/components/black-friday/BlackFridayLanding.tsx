@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Lock, MessageCircle, Plus, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle, Plus, ShieldCheck } from "lucide-react";
 import { LESSONS } from "@/components/emulsion/data";
+import { trackEvent } from "@/lib/analytics";
+import PaymentMethodsStrip from "@/components/landing/PaymentMethodsStrip";
 import BlackFridayCountdown from "./BlackFridayCountdown";
 import PackShowcase, { EmulsionScreen } from "./PackShowcase";
 import {
@@ -32,12 +34,14 @@ function BuyButton({
   tone = "ink",
   compact = false,
   mid = false,
+  location = "black-friday",
   className = "",
 }: {
   label?: string;
   tone?: "ink" | "light";
   compact?: boolean;
   mid?: boolean;
+  location?: string;
   className?: string;
 }) {
   const palette =
@@ -54,6 +58,12 @@ function BuyButton({
       href={OFFER.stripePaymentLink}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() =>
+        trackEvent("bf_stripe_click", {
+          location,
+          price: `${OFFER.salePrice} EUR`,
+        })
+      }
       className={`group inline-flex items-center justify-center gap-2.5 rounded-full font-semibold tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${palette} ${size} ${className}`}
     >
       <span>{label}</span>
@@ -77,10 +87,10 @@ function Reveal({
   const reduced = useReducedMotion();
   return (
     <motion.div
-      initial={reduced ? false : { opacity: 0, y: 28 }}
+      initial={reduced ? false : { opacity: 0.96, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.5, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -158,9 +168,8 @@ export default function BlackFridayLanding() {
           <div className="grid gap-7 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:items-center">
             <div className="lg:col-start-1">
               <motion.div
-                initial={reduced ? false : { opacity: 0, y: 16 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
                 className="flex flex-wrap items-center gap-2"
               >
                 <span className="rounded-full bg-[#0E1311] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
@@ -172,9 +181,8 @@ export default function BlackFridayLanding() {
               </motion.div>
 
               <motion.h1
-                initial={reduced ? false : { opacity: 0, y: 24 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.05, ease: EASE }}
                 className={`${s.d1} mt-5 text-[#0E1311]`}
               >
                 Empezar
@@ -183,9 +191,8 @@ export default function BlackFridayLanding() {
               </motion.h1>
 
               <motion.p
-                initial={reduced ? false : { opacity: 0, y: 16 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
                 style={{ maxWidth: "34rem" }}
                 className="mt-5 text-[17px] sm:text-[19px] text-[#2A312D]"
               >
@@ -196,9 +203,8 @@ export default function BlackFridayLanding() {
 
             {/* Visual: en móvil aparece entre titular y precio */}
             <motion.div
-              initial={reduced ? false : { opacity: 0, scale: 0.97 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
               className="mx-auto w-full max-w-[560px] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:max-w-none"
             >
               <PackShowcase />
@@ -206,9 +212,8 @@ export default function BlackFridayLanding() {
 
             {/* Precio + CTA */}
             <motion.div
-              initial={reduced ? false : { opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
               className="lg:col-start-1 lg:row-start-2 lg:self-start"
             >
               <div className="flex items-end gap-4">
@@ -227,11 +232,12 @@ export default function BlackFridayLanding() {
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <BuyButton className="w-full sm:w-auto sm:min-w-[300px]" />
+                <BuyButton location="hero" className="w-full sm:w-auto sm:min-w-[300px]" />
                 <a
                   href={OFFER.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("bf_whatsapp_click", { location: "hero" })}
                   className="inline-flex h-12 items-center justify-center gap-2 text-[14px] font-medium text-[#2A312D] underline decoration-[#0E1311]/25 underline-offset-4 hover:decoration-[#0E1311]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -239,17 +245,9 @@ export default function BlackFridayLanding() {
                 </a>
               </div>
 
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[#5C6560]">
-                <li className="inline-flex items-center gap-1.5">
-                  <Lock className="h-3.5 w-3.5 text-[#0E1311]" aria-hidden="true" /> Pago seguro
-                </li>
-                <li className="inline-flex items-center gap-1.5">
-                  <Truck className="h-3.5 w-3.5 text-[#0E1311]" aria-hidden="true" /> Envío España incluido
-                </li>
-                <li className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#0E1311]" aria-hidden="true" /> Garantía 7 días
-                </li>
-              </ul>
+              <div className="mt-5">
+                <PaymentMethodsStrip tone="light" showShippingSpain />
+              </div>
             </motion.div>
           </div>
         </section>
@@ -516,9 +514,9 @@ export default function BlackFridayLanding() {
                       <span className="text-[0.5em] align-top ml-1">€</span>
                     </span>
                   </div>
-                  <BuyButton className="mt-6 w-full" />
+                  <BuyButton location="ticket" className="mt-6 w-full" />
                   <p className="mt-3 text-center text-[12px] text-[#5C6560]">
-                    Tarjeta · Apple Pay · Google Pay — IVA incluido
+                    Bizum · Tarjeta · Klarna (a plazos) · Apple / Google Pay — IVA incluido
                   </p>
                 </div>
               </div>
@@ -707,8 +705,10 @@ export default function BlackFridayLanding() {
                     <span className="text-[0.5em] align-top ml-1">€</span>
                   </span>
                 </div>
-                <BuyButton tone="light" className="mt-6 w-full lg:w-auto lg:min-w-[320px]" />
-                <p className="mt-4 text-[12px] text-white/60">Pago único · Envío España · Garantía 7 días</p>
+                <BuyButton tone="light" location="final_cta" className="mt-6 w-full lg:w-auto lg:min-w-[320px]" />
+                <p className="mt-4 text-[12px] text-white/75">
+                  Bizum · Tarjeta · Klarna (a plazos) · Envío España · Garantía 7 días
+                </p>
               </div>
             </div>
           </Reveal>

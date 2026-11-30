@@ -168,7 +168,7 @@ export default function FormacionesContent() {
                     <h3 className="font-serif text-3xl lg:text-4xl text-text leading-tight">
                       {product.shortName}
                     </h3>
-                    <p className="text-text-muted leading-relaxed text-base">
+                    <p className="text-text-muted leading-relaxed text-[15px]">
                       {course.description}
                     </p>
                   </div>

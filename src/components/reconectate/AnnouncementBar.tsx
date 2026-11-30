@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
 import CountdownToMonthEnd from "@/components/landing/CountdownToMonthEnd";
 
 const AnnouncementBar = () => {
@@ -10,22 +9,18 @@ const AnnouncementBar = () => {
   };
 
   return (
-    <motion.div
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="offer-banner w-full bg-primary text-white py-2.5 px-4"
-    >
+    <div className="offer-banner w-full bg-[#192820] text-white py-2.5 px-4">
       <div className="container-editorial flex items-center justify-center gap-2 sm:gap-4 text-center text-xs sm:text-sm">
-        <CountdownToMonthEnd />
+        <CountdownToMonthEnd label="Re-Conéctate (47 € · Bizum, Tarjeta y Klarna) · termina en" />
         <button
+          type="button"
           onClick={handleCTA}
-          className="hidden lg:block ml-4 font-bold underline underline-offset-4 hover:opacity-80 transition-opacity"
+          className="hidden lg:block ml-4 font-semibold text-[#E2A58A] underline underline-offset-4 hover:text-white transition-colors"
         >
-          ¡Lo quiero ahora!
+          Ver acceso →
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
