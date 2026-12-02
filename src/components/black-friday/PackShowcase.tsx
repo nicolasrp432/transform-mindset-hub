@@ -12,16 +12,16 @@ export function EmulsionScreen({ priority = false, sizes = "220px" }: { priority
     <div className={`${s.book} relative h-full w-full rounded-[14px] bg-[#111512] p-[5px]`}>
       <div className="relative h-full w-full overflow-hidden rounded-[10px] bg-[#2a2620]">
         <Image
-          src="/images/ainara-seated.webp"
+          src="/images/editorial/emulsion-luz.webp"
           alt=""
           fill
           priority={priority}
           sizes={sizes}
-          className="object-cover object-[50%_32%]"
+          className="object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,19,17,0)_30%,rgba(14,19,17,0.85)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,19,17,0.18)_0%,rgba(14,19,17,0.82)_100%)]"
         />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-[8%] pt-[7%] text-[clamp(6px,1.6vw,9px)] font-semibold uppercase tracking-[0.2em] text-white/85">
           <span>Mitra</span>
@@ -116,8 +116,8 @@ export default function PackShowcase() {
             <path id="bf-seal-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
           </defs>
           <circle cx="50" cy="50" r="49" fill="#0E1311" />
-          <text fill="#fff" fontSize="9.2" fontWeight="600" letterSpacing="2.6">
-            <textPath href="#bf-seal-path">BLACK FRIDAY · BLACK FRIDAY ·</textPath>
+          <text fill="#fff" fontSize="8.2" fontWeight="600" letterSpacing="2.2">
+            <textPath href="#bf-seal-path">EDICIÓN ESPECIAL · PACK COMPLETO ·</textPath>
           </text>
         </svg>
         <span className={`${s.num} absolute inset-0 flex items-center justify-center text-[clamp(18px,5.6vw,34px)] text-white`}>

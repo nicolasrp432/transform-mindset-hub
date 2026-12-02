@@ -12,7 +12,7 @@ import EvaluationCTA from "@/components/EvaluationCTA";
    
    Estructura:
    1. Hero → Captura atención, nombra el dolor
-   2. BlackFridayAnnouncement → Oferta especial Black Friday
+   2. BlackFridayAnnouncement → Oferta Edición Especial · Pack «Empezar por dentro»
    3. ServiceGrid → Presenta las soluciones (3 caminos)
    4. AboutMeSection → Construye autoridad (Perfil de Ainara)
    5. Testimonials → Genera confianza y prueba social

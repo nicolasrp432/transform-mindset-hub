@@ -40,6 +40,7 @@ const STANDALONE_ROUTES = [
   "/black-friday",
   "/black-friday/exito",
   "/pack",
+  "/pack/exito",
   "/bf",
 ];
 

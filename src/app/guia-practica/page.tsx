@@ -439,10 +439,10 @@ export default function GuiaPracticaPage() {
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-[#DCE5DE] bg-[#FAF8F4] px-6 py-4">
           <PaymentMethodsStrip tone="light" showShippingSpain />
           <Link
-            href="/black-friday"
+            href="/pack"
             className="text-sm font-semibold text-[#8E4426] hover:underline shrink-0"
           >
-            ¿Quieres la guía impresa + agenda + formación? Ver Pack 89 € →
+            ¿Quieres la guía impresa + agenda + formación? Ver Pack Especial 89 € →
           </Link>
         </div>
       </LandingSection>

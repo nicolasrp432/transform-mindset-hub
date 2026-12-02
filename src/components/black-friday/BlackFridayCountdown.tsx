@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BLACK_FRIDAY_OFFER } from "./data";
 import s from "./landing.module.css";
 
 interface TimeLeft {
@@ -9,21 +8,21 @@ interface TimeLeft {
   hours: number;
   minutes: number;
   seconds: number;
-  expired: boolean;
 }
 
-function getTimeLeft(deadlineIso: string): TimeLeft {
-  const diff = new Date(deadlineIso).getTime() - Date.now();
-  if (diff <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true };
-  }
-  const total = Math.floor(diff / 1000);
+/**
+ * Cuenta atrás real hasta el cierre del mes en curso (23:59:59).
+ * Nunca se reinicia por usuario ni se queda bloqueada en "oferta cerrada".
+ */
+function getTimeUntilMonthEnd(): TimeLeft {
+  const now = new Date();
+  const end = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0, 0);
+  const total = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
   return {
     days: Math.floor(total / 86400),
     hours: Math.floor((total % 86400) / 3600),
     minutes: Math.floor((total % 3600) / 60),
     seconds: total % 60,
-    expired: false,
   };
 }
 
@@ -32,7 +31,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 function useTimeLeft() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
   useEffect(() => {
-    const update = () => setTimeLeft(getTimeLeft(BLACK_FRIDAY_OFFER.deadlineIso));
+    const update = () => setTimeLeft(getTimeUntilMonthEnd());
     update();
     const id = window.setInterval(update, 1000);
     return () => window.clearInterval(id);
@@ -61,19 +60,9 @@ export default function BlackFridayCountdown({ variant = "tiles", tone = "light"
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#B65F3A]" />
         </span>
         {t === null
-          ? "27–30 nov"
-          : t.expired
-            ? "Oferta cerrada"
-            : `Cierra en ${t.days > 0 ? `${t.days}d ` : ""}${pad(t.hours)}:${pad(t.minutes)}:${pad(t.seconds)}`}
+          ? "Edición Especial · −44%"
+          : `Edición del mes · ${t.days > 0 ? `${t.days}d ` : ""}${pad(t.hours)}:${pad(t.minutes)}:${pad(t.seconds)}`}
       </span>
-    );
-  }
-
-  if (t?.expired) {
-    return (
-      <p className={`text-[14px] ${dark ? "text-white/80" : "text-[#5C6560]"}`}>
-        La ventana de Black Friday ha terminado. Escríbeme por WhatsApp para consultar disponibilidad.
-      </p>
     );
   }
 
@@ -85,7 +74,7 @@ export default function BlackFridayCountdown({ variant = "tiles", tone = "light"
   ];
 
   return (
-    <div role="timer" aria-label="Tiempo restante de la oferta" className="flex items-end gap-1.5 sm:gap-2.5">
+    <div role="timer" aria-label="Tiempo restante de la edición especial" className="flex items-end gap-1.5 sm:gap-2.5">
       {units.map((u, i) => (
         <div key={u.label} className="flex items-end gap-1.5 sm:gap-2.5">
           <div className="text-center">

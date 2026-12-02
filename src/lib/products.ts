@@ -174,10 +174,10 @@ export const PRODUCTS = {
   },
   PACK_BLACK_FRIDAY: {
     key: "pack-empezar-por-dentro",
-    name: "Pack «Empezar por dentro» · Black Friday",
-    shortName: "Pack Black Friday",
+    name: "Pack «Empezar por dentro» · Edición Especial",
+    shortName: "Pack «Empezar por dentro»",
     description:
-      "Oferta Black Friday (27 al 30 de noviembre): Guía integral impresa (80 págs., envío a España) + Agenda de reflexión digital + Formación Emulsión Energética en Mitra (8 clases).",
+      "Edición Especial: Guía integral impresa (80 págs., envío a España) + Agenda de reflexión digital + Formación Emulsión Energética en Mitra (8 clases). Ahorras 70 €.",
     currency: "eur",
     unitAmount: 8900,
     displayPrice: "89 €",
@@ -185,9 +185,9 @@ export const PRODUCTS = {
     compareAtDisplayPrice: "159 €",
     compareAtLabel: "precio habitual",
     externalUrl: "https://buy.stripe.com/cNi7sL9Lp4kwfz02G33sI00",
-    href: "/black-friday",
-    successPath: "/black-friday/exito",
-    cancelPath: "/black-friday",
+    href: "/pack",
+    successPath: "/pack/exito",
+    cancelPath: "/pack",
     category: "programa",
   },
 } as const satisfies Record<string, ProductDefinition>;

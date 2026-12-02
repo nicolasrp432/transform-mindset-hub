@@ -24,13 +24,18 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
-        source: '/pack',
-        destination: '/black-friday',
+        source: '/black-friday',
+        destination: '/pack',
+        permanent: false,
+      },
+      {
+        source: '/black-friday/exito',
+        destination: '/pack/exito',
         permanent: false,
       },
       {
         source: '/bf',
-        destination: '/black-friday',
+        destination: '/pack',
         permanent: false,
       },
     ];

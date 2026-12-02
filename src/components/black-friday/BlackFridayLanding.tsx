@@ -34,7 +34,7 @@ function BuyButton({
   tone = "ink",
   compact = false,
   mid = false,
-  location = "black-friday",
+  location = "pack",
   className = "",
 }: {
   label?: string;
@@ -59,7 +59,7 @@ function BuyButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() =>
-        trackEvent("bf_stripe_click", {
+        trackEvent("pack_stripe_click", {
           location,
           price: `${OFFER.salePrice} EUR`,
         })
@@ -103,11 +103,11 @@ function Eyebrow({ children, className = "" }: { children: React.ReactNode; clas
 }
 
 const TICKER_ITEMS = [
-  "Black Friday",
+  "Edición Especial",
   `−${OFFER.discountPercent}%`,
-  "Solo hasta el lunes 30 · 23:59",
+  "Ideal para ti o para regalar",
   "Envío a España incluido",
-  "Pago único",
+  "Bizum · Tarjeta · Klarna",
   "Garantía 7 días",
 ];
 
@@ -131,7 +131,7 @@ export default function BlackFridayLanding() {
   return (
     <div className={`${s.root} min-h-screen pb-24 md:pb-0`}>
       {/* ============ TICKER ============ */}
-      <div className="overflow-hidden bg-[#0E1311] text-white" aria-label="Black Friday: 44 % de descuento hasta el lunes 30 a las 23:59">
+      <div className="overflow-hidden bg-[#0E1311] text-white" aria-label="Edición Especial: 44 % de descuento en el Pack Empezar por dentro">
         <div className={`${s.ticker} py-2`} aria-hidden="true">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center">
@@ -173,10 +173,10 @@ export default function BlackFridayLanding() {
                 className="flex flex-wrap items-center gap-2"
               >
                 <span className="rounded-full bg-[#0E1311] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
-                  Black Friday
+                  {OFFER.badge}
                 </span>
                 <span className="rounded-full border border-[#E8E5DF] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2A312D]">
-                  27 — 30 nov
+                  {OFFER.subtitlePill}
                 </span>
               </motion.div>
 
@@ -237,7 +237,7 @@ export default function BlackFridayLanding() {
                   href={OFFER.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent("bf_whatsapp_click", { location: "hero" })}
+                  onClick={() => trackEvent("pack_whatsapp_click", { location: "hero" })}
                   className="inline-flex h-12 items-center justify-center gap-2 text-[14px] font-medium text-[#2A312D] underline decoration-[#0E1311]/25 underline-offset-4 hover:decoration-[#0E1311]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -459,14 +459,14 @@ export default function BlackFridayLanding() {
         <section id="oferta" className="bg-[#F5F3EF] py-20 sm:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center">
             <Reveal>
-              <Eyebrow>Solo 4 días</Eyebrow>
+              <Eyebrow>Edición Especial</Eyebrow>
               <h2 className={`${s.d2} mt-3 text-[#0E1311]`}>
                 Todo el sistema,
                 <br />
                 <span className={`${s.serif} text-[#B65F3A]`}>70 € menos.</span>
               </h2>
               <p style={{ maxWidth: "26rem" }} className="mt-5 text-[16px] text-[#2A312D]">
-                El lunes 30 a las 23:59 el pack vuelve a {OFFER.originalPrice} €.
+                Disponible por tiempo limitado mientras queden ejemplares de esta edición impresa. Después vuelve a {OFFER.originalPrice} €.
               </p>
               <div className="mt-8">
                 <BlackFridayCountdown variant="tiles" />
@@ -504,7 +504,7 @@ export default function BlackFridayLanding() {
                     <span className={s.strike}>{OFFER.originalPrice} €</span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between text-[14px] text-[#8E4426]">
-                    <span>Black Friday</span>
+                    <span>Descuento Edición Especial</span>
                     <span>−{OFFER.savings} €</span>
                   </div>
                   <div className="mt-4 flex items-end justify-between">
@@ -687,9 +687,9 @@ export default function BlackFridayLanding() {
             />
             <div className="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
               <div>
-                <p className={`${s.eyebrow} text-[#E6A385]`}>Black Friday · 27–30 nov</p>
+                <p className={`${s.eyebrow} text-[#E6A385]`}>{OFFER.editionLine}</p>
                 <h2 className={`${s.d2} mt-4 text-white`}>
-                  Empieza diciembre
+                  Empieza el año
                   <br />
                   <span className={`${s.serif} text-[#E6A385]`}>por dentro.</span>
                 </h2>

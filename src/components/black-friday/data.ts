@@ -1,8 +1,7 @@
-export const BLACK_FRIDAY_OFFER = {
-  badge: "BLACK FRIDAY",
-  dateRange: "DEL 27 AL 30 DE NOVIEMBRE",
-  deadlineLabel: "Hasta el lunes 30 · 23:59",
-  deadlineIso: "2026-11-30T23:59:59+01:00",
+export const SPECIAL_PACK_OFFER = {
+  badge: "EDICIÓN ESPECIAL",
+  subtitlePill: "Para ti o para regalar",
+  editionLine: "EDICIÓN LIMITADA · ENVÍO ESPAÑA",
   packName: "Pack «Empezar por dentro»",
   originalPrice: 159,
   salePrice: 89,
@@ -10,10 +9,13 @@ export const BLACK_FRIDAY_OFFER = {
   discountPercent: 44,
   stripePaymentLink: "https://buy.stripe.com/cNi7sL9Lp4kwfz02G33sI00",
   whatsappUrl:
-    "https://wa.me/34692627353?text=Hola%20Ainara%2C%20vengo%20de%20la%20web%20por%20el%20PACK%20%C2%ABEmpezar%20por%20dentro%C2%BB%20de%20Black%20Friday%20(89%20%E2%82%AC).",
+    "https://wa.me/34692627353?text=Hola%20Ainara%2C%20vengo%20de%20la%20web%20por%20la%20Edici%C3%B3n%20Especial%20del%20PACK%20%C2%ABEmpezar%20por%20dentro%C2%BB%20(89%20%E2%82%AC).",
   instagramUrl: "https://www.instagram.com/ainaracoach/",
   shippingScope: "Envío físico incluido en España",
 } as const;
+
+/** Alias mantenido para compatibilidad de importaciones existentes. */
+export const BLACK_FRIDAY_OFFER = SPECIAL_PACK_OFFER;
 
 /** Cifras grandes que sustituyen párrafos: se leen en un segundo. */
 export const PACK_STATS = [
@@ -51,8 +53,8 @@ export const PACK_PIECES = [
     format: "8 clases en Mitra · Acceso de por vida",
     outcome: "Un protocolo real para los días de bajón: neurociencia, psicología y las 8 leyes.",
     highlights: ["Protocolo de anclaje", "Termómetro emocional", "Audio terapéutico"],
-    image: "/images/ainara-seated.webp",
-    imageAlt: "Ainara Unamunzaga, creadora de Emulsión Energética",
+    image: "/images/editorial/emulsion-luz.webp",
+    imageAlt: "Luz cálida y hojas de olivo, identidad visual de Emulsión Energética",
   },
 ] as const;
 
@@ -114,16 +116,16 @@ export const PACK_TESTIMONIALS = [
 ] as const;
 
 export const PURCHASE_STEPS = [
-  { title: "Pagas en Stripe", text: "Pago único de 89 €. 30 segundos." },
+  { title: "Pagas en Stripe", text: "Pago único de 89 € con Bizum, Tarjeta o Klarna." },
   { title: "Empiezas hoy", text: "Agenda digital y acceso a Mitra al instante." },
   { title: "Recibes la guía", text: "Tu ejemplar impreso llega a casa (España)." },
 ] as const;
 
 export const PACK_FAQ = [
   {
-    question: "¿Hasta cuándo está la oferta?",
+    question: "¿Hasta cuándo está disponible esta edición especial?",
     answer:
-      "Del 27 al 30 de noviembre, hasta las 23:59 (hora peninsular). Después el pack vuelve a 159 €.",
+      "Mantenemos esta edición especial a 89 € (en lugar de 159 €) hasta fin de mes o hasta agotar los ejemplares impresos preparados para envío en España.",
   },
   {
     question: "¿Cuánto tiempo necesito al día?",
@@ -133,12 +135,12 @@ export const PACK_FAQ = [
   {
     question: "¿Cómo se envía la guía impresa?",
     answer:
-      "Solo enviamos a España. En el pago te pedimos dirección y teléfono para coordinar la entrega.",
+      "Enviamos a toda España. En el pago te pedimos dirección y teléfono para coordinar la entrega directamente a tu domicilio.",
   },
   {
     question: "¿Cuándo tengo la Agenda y la formación?",
     answer:
-      "Nada más pagar. Recibes las instrucciones de acceso a la Agenda digital y a las 8 clases en Mitra sin esperar al envío.",
+      "Nada más pagar. Recibes las instrucciones de acceso a la Agenda digital y a las 8 clases en Mitra sin esperar al envío físico.",
   },
   {
     question: "¿Es un pago único?",
@@ -146,9 +148,9 @@ export const PACK_FAQ = [
       "Sí: 89 € IVA incluido. Sin cuotas ni renovaciones. El acceso a Mitra y a la Agenda es para siempre.",
   },
   {
-    question: "¿Puedo regalarlo?",
+    question: "¿Puedo regalarlo en Navidad o a alguien especial?",
     answer:
-      "Claro. Pon la dirección de envío en España durante el pago o escríbeme por WhatsApp para personalizar el acceso a Mitra.",
+      "Claro. Es uno de los regalos con más sentido que puedes hacer. Pon la dirección de envío en España durante el pago o escríbeme por WhatsApp tras comprar para personalizar el acceso a Mitra.",
   },
   {
     question: "¿Y si no es para mí?",

@@ -270,8 +270,8 @@ export default function EmulsionEnergeticaPage() {
             note="IVA incluido · pago único · acceso de por vida en Mitra"
           />
           <p className="mt-5 text-center text-sm text-[#8E4426] font-medium">
-            <Link href="/black-friday" className="underline underline-offset-4">
-              ¿Prefieres llevarte Emulsión + Guía impresa + Agenda digital juntas por 89 €? Ver Pack Black Friday →
+            <Link href="/pack" className="underline underline-offset-4">
+              ¿Prefieres llevarte Emulsión + Guía impresa + Agenda digital juntas por 89 €? Ver Pack Especial →
             </Link>
           </p>
         </div>

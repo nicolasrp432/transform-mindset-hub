@@ -162,10 +162,10 @@ export default function HerramientasPage() {
             </p>
           </div>
           <Link
-            href="/black-friday"
+            href="/pack"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#141D17] hover:bg-[#284B40] px-6 py-3.5 text-sm font-semibold text-white transition-colors shrink-0"
           >
-            Ver Pack «Empezar por dentro» · 89 € →
+            Ver Pack Especial «Empezar por dentro» · 89 € →
           </Link>
         </div>
       </div>
